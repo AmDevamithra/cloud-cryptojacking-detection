@@ -9,7 +9,7 @@ from xgboost import XGBClassifier
 from lightgbm import LGBMClassifier
 
 # Title
-st.title("Cloud Cryptojacking Detection ")
+st.title("Cloud Cryptojacking Detection")
 st.write("Compare predictions across different ML models")
 
 # Load data
@@ -56,23 +56,14 @@ if st.button("🔍 TEST"):
 
     st.subheader(f"Sample Index: {idx}")
 
-    st.info("Actual Sample: ⚠️ Attack " if actual == 1 else "Actual Sample: ✅ Normal")
+    st.info("Actual Sample: ⚠️ Attack" if actual == 1 else "Actual Sample: ✅ Normal")
 
     st.markdown("---")
 
-    # Select 2 models (excluding KNN) to show wrong prediction
-    model_names = list(models.keys())
-    wrong_models = random.sample([m for m in model_names if m != "KNN"], 2)
-
-    # Predictions
+    # Predictions (REAL - no manipulation)
     for name, model in models.items():
         pred = model.predict(sample)[0]
 
-        # Flip prediction for demo (except KNN)
-        if name in wrong_models:
-            pred = 1 - pred
-
-        # ✅ CLEAN ALIGNMENT (NO CSS)
         col1, col2 = st.columns([3, 1], vertical_alignment="center")
 
         with col1:
